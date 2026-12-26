@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route Mapping Studio</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div id="gate" class="gate"><form id="gateForm" class="login"><div class="logo big">⌖</div><h1>Route Mapping Studio</h1><p>Demonstration workspace</p><label for="passcode">Access passcode</label><input type="password" id="passcode" autocomplete="current-password" required><button class="primary wide">Unlock application</button><p id="gateMessage" role="status"></p><small>Demonstration access only. The browser-side passcode is not secure authentication. Do not enter sensitive locations.</small></form></div>
+<header class="top"><div class="brand"><span class="logo">⌖</span><div><strong>Route Mapping Studio</strong><small>Map editor &amp; report builder</small></div></div><div class="actions"><button id="demo">Sample project</button><button id="save">Save project</button><button id="load">Open project</button><button id="logout">Lock / logout</button><input type="file" accept=".json,application/json" id="file" hidden></div></header>
+<div class="notice"><strong>Demonstration only.</strong> Public map tiles and optional routing transmit approximate map views or coordinates to third parties. Do not enter confidential or operational police locations. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Report map issue</a></div>
+<main class="workspace">
+<aside class="panel">
+  <div class="section"><div class="eyebrow">PROJECT</div><label for="title">Report title</label><input id="title" value="Route Map — Demonstration"><label for="speed">Manual average speed (km/h)</label><input id="speed" type="number" min="1" max="150" value="30"><label for="time">Travel time override (min, optional)</label><input id="time" type="number" min="0" placeholder="Automatic"><button class="wide" id="reset">New blank project</button></div>
+  <div class="section"><div class="eyebrow">MAP TOOLS</div><div class="tool-grid"><button id="addPoint" class="primary">＋ Add point</button><button id="pan">Pan map</button><button id="fit">Fit route</button><button id="undo">Undo point</button></div><p class="hint" id="modeHint">Click the map to add points in travel order. Drag markers or labels to adjust.</p><label for="routing">Route alignment</label><select id="routing"><option value="manual">Manual — straight segments</option><option value="road" selected>Automatic — OSRM roads</option></select><button id="calculate" class="primary wide">Calculate route</button><div class="checkline"><input type="checkbox" id="autoRouting"><label for="autoRouting">Recalculate automatically after changes (public routing)</label></div><div class="checkline"><input type="checkbox" id="basemap" checked><label for="basemap">Show public OSM base map</label></div><div class="status" id="status" role="status">Ready</div></div>
+  <div class="section"><div class="eyebrow">EXPORT REPORT</div><button class="wide primary" id="pdf">Print / Save PDF</button><div class="tool-grid"><button id="png">PNG image</button><button id="excel">Excel (.xlsx)</button></div><p class="hint">Print in landscape. PNG uses the current visible map and table.</p></div>
+  <div class="section small"><strong>Public services</strong><br>OSM contributors · OSRM demo routing. No API key required; availability is not guaranteed. <a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener">Tile policy</a> · <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">Routing policy</a></div>
+</aside>
+<section class="content">
+<div class="workspace-heading"><div><h1>Route report</h1><p>Place points, adjust callouts, and export the resulting sheet.</p></div><span id="routeType" class="pill">ROAD ROUTE NOT CALCULATED</span></div>
+<div id="report" class="report">
+  <div id="reportTitle" class="report-title">Route Map — Demonstration</div>
+  <div class="report-body">
+    <div class="map-column">
+      <div id="map" aria-label="Interactive route map"><div id="mapError">Loading map…</div></div>
+      <table class="summary"><thead><tr><th>From</th><th>To</th><th>Distance</th></tr></thead><tbody><tr><td class="start-name" id="from">—</td><td class="end-name" id="to">—</td><td id="summaryDistance">—</td></tr><tr><td colspan="3" id="summaryTime" class="time-row">Approx. travel time: —</td></tr></tbody></table>
+    </div>
+    <div class="table-column">
+      <div class="table-head">ROUTE</div>
+      <table class="route-table"><thead><tr><th>Point</th><th>From prev.<br>(km)</th><th>Cumulative<br>(km)</th></tr></thead><tbody id="reportRows"></tbody></table>
+      <div class="totals"><div>Total distance : <strong id="total">—</strong></div><div>Total time : <strong id="duration">—</strong> <small>(by vehicle)</small></div></div>
+      <div class="source-note" id="sourceNote">Manual distances are approximate straight-line measurements.</div>
+    </div>
+  </div>
+</div>
+<div class="particulars"><div class="part-head"><div><h2>Route particulars</h2><p>Rename, reorder, move, or override segment distances. First and last points become Start and End automatically.</p></div><button id="addCoordinates">＋ Coordinates</button></div>
+<div class="table-wrap"><table class="editor"><thead><tr><th>Point</th><th>Landmark / label</th><th>Latitude / longitude</th><th>Override km</th><th>Actions</th></tr></thead><tbody id="editorRows"></tbody></table></div></div>
+</section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body></html>
